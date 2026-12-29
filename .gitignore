@@ -63,7 +63,7 @@ appsettings.Development.local.json
 docker-compose.override.yml
 
 # Docker volumes / local data
-data/
+/data/
 docker-data/
 
 # =========================
