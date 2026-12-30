@@ -1,5 +1,7 @@
 # Desafio Arquitetura de Software
 
+[Read in English](README.md)
+
 Projeto desenvolvido para o desafio de arquitetura de software.
 
 O objetivo deste README é explicar como executar o projeto localmente e realizar os testes. As decisões arquiteturais e seus respectivos trade-offs estão documentados em `docs/adr`.
@@ -38,25 +40,25 @@ cd desafio-arquitetura-software
 Na raiz do projeto, execute:
 
 ```powershell
-docker compose up -d
+docker compose -f src/postgres-stack/docker-compose.yml up -d
 ```
 
 Verifique se os containers estão em execução:
 
 ```powershell
-docker compose ps
+docker compose -f src/postgres-stack/docker-compose.yml ps
 ```
 
 Para acompanhar os logs:
 
 ```powershell
-docker compose logs -f
+docker compose -f src/postgres-stack/docker-compose.yml logs -f
 ```
 
 Para consultar os logs de um serviço específico:
 
 ```powershell
-docker compose logs -f <nome-do-servico>
+docker compose -f src/postgres-stack/docker-compose.yml logs -f <nome-do-servico>
 ```
 
 A infraestrutura deve estar em execução antes de iniciar as APIs.
@@ -64,16 +66,16 @@ A infraestrutura deve estar em execução antes de iniciar as APIs.
 ### Parar o PostgreSQL
 
 ```powershell
-docker compose down
+docker compose -f src/postgres-stack/docker-compose.yml down
 ```
 
 Para remover também os volumes:
 
 ```powershell
-docker compose down -v
+docker compose -f src/postgres-stack/docker-compose.yml down -v
 ```
 
-> `docker compose down -v` remove os dados persistidos nos volumes do ambiente local.
+> `docker compose -f src/postgres-stack/docker-compose.yml down -v` remove os dados persistidos nos volumes do ambiente local.
 
 ## 2. Configuração da Write API
 
@@ -246,13 +248,13 @@ Para testar o sistema do início ao fim:
 Na raiz:
 
 ```powershell
-docker compose up -d
+docker compose -f src/postgres-stack/docker-compose.yml up -d
 ```
 
 Confirme:
 
 ```powershell
-docker compose ps
+docker compose -f src/postgres-stack/docker-compose.yml ps
 ```
 
 ### Terminal 2 — Write API
@@ -322,7 +324,7 @@ O resultado será calculado a partir das movimentações disponíveis no banco d
 O projeto possui uma collection para facilitar os testes manuais:
 
 ```text
-DesafioArquiteturaSoftware.postman_collection.json
+src/postman/DesafioArquiteturaSoftware.postman_collection.json
 ```
 
 ### Importar a collection
@@ -334,7 +336,7 @@ No Postman:
 3. Selecione o arquivo:
 
 ```text
-DesafioArquiteturaSoftware.postman_collection.json
+src/postman/DesafioArquiteturaSoftware.postman_collection.json
 ```
 
 4. Confirme a importação.
@@ -392,20 +394,20 @@ A collection também possui testes básicos de status HTTP.
 Na raiz do projeto:
 
 ```powershell
-dotnet test
+dotnet test src/DesafioArquiteturaSoftware.sln
 ```
 
 Para executar o build:
 
 ```powershell
-dotnet build
+dotnet build src/DesafioArquiteturaSoftware.sln
 ```
 
 Para executar ambos:
 
 ```powershell
-dotnet build
-dotnet test
+dotnet build src/DesafioArquiteturaSoftware.sln
+dotnet test src/DesafioArquiteturaSoftware.sln
 ```
 
 Os projetos de teste são:
@@ -420,26 +422,26 @@ src/DesafioArquiteturaSoftware.Query.Tests
 Ver containers:
 
 ```powershell
-docker compose ps
+docker compose -f src/postgres-stack/docker-compose.yml ps
 ```
 
 Ver todos os logs:
 
 ```powershell
-docker compose logs
+docker compose -f src/postgres-stack/docker-compose.yml logs
 ```
 
 Acompanhar logs:
 
 ```powershell
-docker compose logs -f
+docker compose -f src/postgres-stack/docker-compose.yml logs -f
 ```
 
 Reiniciar a infraestrutura:
 
 ```powershell
-docker compose down
-docker compose up -d
+docker compose -f src/postgres-stack/docker-compose.yml down
+docker compose -f src/postgres-stack/docker-compose.yml up -d
 ```
 
 ## 10. Problemas comuns
@@ -483,13 +485,13 @@ Pode existir um pequeno intervalo entre a gravação no Primary e a disponibilid
 Verifique também o estado dos containers:
 
 ```powershell
-docker compose ps
+docker compose -f src/postgres-stack/docker-compose.yml ps
 ```
 
 e os logs:
 
 ```powershell
-docker compose logs -f
+docker compose -f src/postgres-stack/docker-compose.yml logs -f
 ```
 
 ### Porta da API diferente da esperada
@@ -537,7 +539,7 @@ Para quem já possui o ambiente configurado:
 
 ```powershell
 # 1. Subir PostgreSQL
-docker compose up -d
+docker compose -f src/postgres-stack/docker-compose.yml up -d
 
 # 2. Terminal 1 - Write API
 dotnet run --project .\src\DesafioArquiteturaSoftware.Api
@@ -546,13 +548,13 @@ dotnet run --project .\src\DesafioArquiteturaSoftware.Api
 dotnet run --project .\src\DesafioArquiteturaSoftware.Query
 
 # 4. Terminal 3 - Testes
-dotnet test
+dotnet test src/DesafioArquiteturaSoftware.sln
 ```
 
 Depois, importe no Postman:
 
 ```text
-DesafioArquiteturaSoftware.postman_collection.json
+src/postman/DesafioArquiteturaSoftware.postman_collection.json
 ```
 
 Configure:
